@@ -1,0 +1,77 @@
+html{
+    font-size: 14px;
+}
+
+@media (min-width: 768px) {
+    html{
+        font-size: 16px;
+    }
+}
+
+.blog-header{
+    margin-top: 7rem;
+    max-width: 700px;
+}
+
+@media (max-width: 768px) {
+    .blog-header{
+        margin-top: 8rem;
+    }
+}
+
+.container{
+    max-width: 960px;
+}
+
+.team{
+    overflow-x: scroll;
+    overflow-y: hidden;
+    white-space: nowrap;
+    margin-bottom: 2rem;
+}
+
+.card-deck .card{
+    min-width: 220px;
+}
+
+.card-text{
+    padding-top: 1rem;
+}
+
+.card-block{
+    min-height: 220px;
+}
+
+.active{
+    border-bottom: 1px solid black;
+}
+
+/* Some shadow styling and accent colors, added myself */
+
+.box-shadow {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+}
+
+.card-header {
+    background-color: #f1f5ff;
+}
+
+
+/* Cool animation, added myself */
+
+.card {
+    animation: fadeUp 0.4s ease forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+

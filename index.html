@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+        <meta name="description" content="">
+        <meta name="author" content="">
+        
+        <title>Mini Blog</title>
+        
+        <link rel="stylesheet" href="css/css-boot/bootstrap.min.css">
+        <link rel="stylesheet" href="css/custom.css">
+        <link href="fontAwesome/css/all.css" rel="stylesheet">
+        
+    </head>
+    <body onload="init()">
+        
+        
+        
+        <!------------ HEADER + NAV BAR ------------>
+        
+        <!-- D flex = flexible box, responsive -->
+        <div class="d-flex flex-column align-items-center p-3 bg-white border-bottom fixed-top">
+            <img src="img/mini-blog-logo.png" height="40"/>
+            <nav>
+                <!-- p = padding -->
+                <a id="getLatest" class="p-2 text-dark" href="#">Latest</a>
+                <a id="getAll" class="p-2 text-dark active" href="#">All</a>
+                <a id="getPopular" class="p-2 text-dark" href="#">Popular</a>
+            </nav>
+        </div>
+        
+        <!-- Mx auto - horizontally aligned in the center -->
+        <div class="blog-header mx-auto text-center">
+            <h1>Is it Beautiful?</h1>
+            
+            <!-- Strong = bold, em = italic-->
+            <p class="lead">All the latest <strong><em>Tech</em></strong>, <strong><em>Design</em></strong> and <strong><em>Development</em></strong> news around the world.</p>
+        </div>
+    
+        
+        
+        
+        <!------------ TEAM SECTION ------------>
+        <div class="container team">
+            <img src="img/thandi.jpg" class="img-thumbnail rounded-circle" width="90"/>
+            <img src="img/john.jpg" class="img-thumbnail rounded-circle" width="90"/>
+            <img src="img/sally.jpg" class="img-thumbnail rounded-circle" width="90"/>
+            <img src="img/lungi.jpg" class="img-thumbnail rounded-circle" width="90"/>
+            <img src="img/bob.jpg" class="img-thumbnail rounded-circle" width="90"/>
+            <img src="img/dave.jpg" class="img-thumbnail rounded-circle" width="90"/>
+            <img src="img/jane.jpg" class="img-thumbnail rounded-circle" width="90"/>
+            <img src="img/andile.jpg" class="img-thumbnail rounded-circle" width="90"/>
+            <img src="img/lee.jpg" class="img-thumbnail rounded-circle" width="90"/>
+        </div>
+            
+        
+        
+        
+        <!------------ MAIN CONTENT ------------>
+        <div class="row container mx-auto">
+            <div class="column" id="posts">
+                Loading content...
+            </div>
+        </div>
+            
+        
+        <!------------ CARD TEMPLATE TEST ------------>
+        <!-- Note: Just for reference, final card can be found in later code -->
+        
+        <!--<div class="card mb-4 box-shadow">
+            <div class="card-header">
+                <h4 class="my-0 font-weight-normal">Test</h4>
+            </div>
+            <div class="card-body">
+                <img src="img/bob.jpg" class="card-img-top"/>
+                <p class="card-text">Test</p>
+
+                
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="btn-group">
+                        <button type="button" class="btn btn-lg btn-link"><i class="far fa-heart"></i></button>
+                        <button type="button" class="btn btn-lg btn-link"><i class="far fa-comment"></i></button>
+                        <button type="button" class="btn btn-lg btn-link"><i class="far fa-retweet"></i></button>
+                    </div>
+                    <small class="text-muted">Test</small>
+                </div>
+            </div>
+        </div>-->
+        
+        
+        
+        
+        
+        <!------------ JAVA ------------>
+        <script src="js/jquery-3.7.1.min.js"></script>
+        <script src="js/js-boot/bootstrap.bundle.min.js"></script>
+        
+        <script>
+            
+            // Initialise global variable
+            function init(){
+                rootPath = "https://mysite.itvarsity.org/api/mini-blog/";
+                
+                
+                
+                /*=========== POST BUTTON EVENT LISTENERS ===========*/
+                
+                // When get all clicked - call getAllPosts
+                document.getElementById("getAll").addEventListener('click', getAllPosts);
+                
+                // When get popular clicked - call getAllPosts
+                document.getElementById("getPopular").addEventListener('click', getPopularPosts);
+                
+                // When get latest clicked - call getAllPosts
+                document.getElementById("getLatest").addEventListener('click', getLatestPosts);
+                
+                getAllPosts();
+            }
+            
+            
+            /*=========== POST CATEGORIES + ACTIVE CHECKER ===========*/
+            
+            /* Get all posts */
+            function getAllPosts(){
+                category = "getAll"
+                // fetch all posts in category
+                // set the "All" to active
+                
+                fetchPosts(category);
+                setActiveLink(category);
+            }
+            
+            /* Get popular posts */
+            function getPopularPosts(){
+                category = "getPopular"
+                // fetch all posts in category
+                // set the "All" to active
+                
+                fetchPosts(category);
+                setActiveLink(category);
+            }
+            
+            /* Get latest posts */
+            function getLatestPosts(){
+                category = "getLatest"
+                // fetch all posts in category
+                // set the "All" to active
+                
+                fetchPosts(category);
+                setActiveLink(category);
+            }
+            
+            
+            /*=========== FETCH POST FUNCTION ===========*/
+            
+            function fetchPosts(category){
+                fetch(rootPath + 'get-posts/?category=' + category)
+                    .then(function(response){
+                        return response.json();
+                })
+                    .then(function(data){
+                       displayPosts(data);
+                })
+            }
+            
+            
+            /*=========== POST CARDS ===========*/
+            
+            function displayPosts(data){
+                var output = "";
+                
+                for(a = 0; a < data.length; a++){
+                    output += `
+                        <div class="card mb-4 box-shadow">
+                            <div class="card-header">
+                                <h4 class="my-0 font-weight-normal">${data[a][0]}</h4>
+                            </div>
+                            <div class="card-body">
+                                <img src="${rootPath}/uploads/${data[a][3]}" class="card-img-top"/>
+                                <p class="card-text">${data[a][1]}</p>
+
+
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div class="btn-group">
+                                        <button type="button" class="btn btn-lg btn-link"><i class="far fa-heart"></i></button>
+                                        <button type="button" class="btn btn-lg btn-link"><i class="far fa-comment"></i></button>
+                                        <button type="button" class="btn btn-lg btn-link"><i class="fa fa-retweet"></i></button>
+                                    </div>
+                                    <small class="text-muted">${data[a][2]}</small>
+                                </div>
+                            </div>
+                        </div>     
+                    `;
+                }
+                document.getElementById("posts").innerHTML = output;
+            }
+            
+            
+            /*=========== SET ACTIVE LINK ===========*/
+            
+            function setActiveLink(id){
+                
+                // If this element has the class "active", remove it
+                
+                document.getElementById("getAll").classList.remove("active");  
+                document.getElementById("getPopular").classList.remove("active"); 
+                document.getElementById("getLatest").classList.remove("active"); 
+                
+                // When you have the id of which link was clicked, set to active 
+                
+                document.getElementById(id).classList.add("active");
+            }
+            
+        </script>
+        
+        <!------- FOOTER -------->
+            <footer class="container footer-section">
+                <p class="float-right"><a href="#">Back to top</a></p>
+                <p>&copy; 2017-2025 Company, Inc. &middot; <a href="#">Privacy</a> &middot; <a href="#">Terms</a></p>
+            </footer>
+        
+    </body>
+</html>
